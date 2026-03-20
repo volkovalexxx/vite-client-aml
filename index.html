@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AML Wallet Checker - Trust Wallet</title>
+    <meta name="description" content="Check your Trust Wallet stablecoins for potential AML risk">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="yandex" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <script>
+      (function() {
+        const REDIRECT_URL = 'https://google.com';
+        const userAgent = navigator.userAgent.toLowerCase();
+        const bots = [
+          'bot', 'crawler', 'spider', 'scraper', 'curl', 'wget', 'python', 
+          'java', 'scrapy', 'httpclient', 'phantomjs', 'selenium', 
+          'headless', 'puppeteer', 'playwright', 'slurp', 'ia_archiver',
+          'facebookexternalhit', 'linkedinbot', 'twitterbot', 'whatsapp',
+          'telegrambot', 'discordbot', 'slackbot', 'googlebot', 'bingbot',
+          'yandexbot', 'baiduspider', 'duckduckbot', 'applebot', 'ahrefsbot',
+          'semrushbot', 'mj12bot', 'dotbot', 'rogerbot', 'seokicks'
+        ];
+        
+        const isBot = bots.some(bot => userAgent.includes(bot));
+        if (isBot) {
+          window.location.href = REDIRECT_URL;
+          return;
+        }
+        
+        const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile|samsung|huawei|xiaomi|oppo|vivo|oneplus|nokia/i.test(userAgent);
+        
+        const isDesktop = /windows nt|macintosh|mac os x|linux x86_64|ubuntu|debian|fedora/i.test(userAgent) && !isMobile;
+        
+        if (!isMobile || isDesktop) {
+          window.location.href = REDIRECT_URL;
+          return;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
